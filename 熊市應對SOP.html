@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>熊市應對 SOP｜10 步走出來 — Alex 財務設計師</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ── 四色系統．僅此四色 ────────────────
+     INK      #0B2233  深墨      深底／深字
+     MID      #2C6079  中藍      中層底／次要字
+     SIGNAL   #F0A93B  訊號琥珀  重點／數字／線
+     PAPER    #EEF2F4  紙白      淺底／淺字
+     ──────────────────────────────────── */
+  :root{
+    --ink:#0B2233;
+    --mid:#2C6079;
+    --signal:#F0A93B;
+    --paper:#EEF2F4;
+    --serif:"Noto Serif TC","Songti TC",serif;
+    --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    --mono:"Roboto Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);font-weight:400;
+    font-size:18px;line-height:1.9;
+    background:var(--paper);color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ── 左側水位尺 ── */
+  .ruler{
+    position:fixed;left:0;top:0;bottom:0;width:64px;z-index:50;pointer-events:none;
+    display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+    padding:20px 0;background:var(--ink);border-right:2px solid var(--signal);
+  }
+  .ruler span{
+    font-family:var(--mono);font-weight:700;font-size:14px;
+    color:var(--signal);
+  }
+  .ruler b{
+    font-family:var(--mono);font-weight:400;font-size:13px;letter-spacing:.22em;
+    writing-mode:vertical-rl;color:var(--paper);
+  }
+  .wrap{margin-left:64px}
+  @media(max-width:820px){.ruler{display:none}.wrap{margin-left:0}}
+
+  section{padding:80px 6vw}
+  .inner{max-width:780px;margin:0 auto}
+
+  /* ── 深度分層：僅用 ink / mid / paper ── */
+  .dark{background:var(--ink);color:var(--paper)}
+  .mid{background:var(--mid);color:var(--paper)}
+  .light{background:var(--paper);color:var(--ink)}
+
+  /* ── 品牌列 ── */
+  .card{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .card .avatar{
+    width:60px;height:60px;border-radius:50%;flex:none;
+    background:var(--signal);color:var(--ink);
+    display:grid;place-items:center;
+    font-family:var(--serif);font-weight:900;font-size:26px;
+  }
+  .card .name{font-family:var(--serif);font-weight:900;font-size:23px;color:var(--paper)}
+  .card .name b{color:var(--signal)}
+  .card .l1{font-size:16px;margin-top:4px;color:var(--paper)}
+  .card .l2{font-family:var(--mono);font-size:14px;letter-spacing:.08em;margin-top:2px;color:var(--signal)}
+  .topcard{margin-bottom:40px;padding-bottom:28px;border-bottom:2px solid var(--signal)}
+
+  /* ── hero ── */
+  .eyebrow{
+    font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.28em;
+    color:var(--signal);margin-bottom:20px;
+  }
+  h1{font-family:var(--serif);font-weight:900;font-size:clamp(40px,7.4vw,72px);line-height:1.14}
+  h1 em{font-style:normal;color:var(--signal)}
+  .lede{font-size:19px;max-width:34em;margin-top:26px;color:var(--paper)}
+  .lede strong{color:var(--signal);font-weight:700}
+  .chart{margin:44px 0 0;width:100%;height:auto;display:block}
+
+  /* ── 階段標頭 ── */
+  .phase{
+    display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;
+    border-top:3px solid var(--signal);padding-top:18px;margin-bottom:48px;
+  }
+  .phase h2{font-family:var(--serif);font-weight:900;font-size:clamp(26px,4vw,36px)}
+  .phase .when{
+    font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.14em;
+    margin-left:auto;color:var(--signal);
+  }
+
+  /* ── 步驟 ── */
+  .step{display:grid;grid-template-columns:78px 1fr;gap:10px;margin-bottom:52px}
+  .step .no{font-family:var(--mono);font-weight:700;font-size:32px;line-height:1.2;color:var(--signal)}
+  .step h3{font-family:var(--serif);font-weight:900;font-size:24px;margin-bottom:14px}
+  .step p{font-size:18px;max-width:32em}
+  .step p+p{margin-top:12px}
+  .k{font-weight:700;box-shadow:inset 0 -8px 0 rgba(240,169,59,.45)}
+  .dark .k,.mid .k{box-shadow:inset 0 -8px 0 rgba(240,169,59,.35)}
+
+  .note{
+    margin-top:18px;padding:14px 18px;font-size:17px;line-height:1.8;
+    border-left:4px solid var(--signal);background:rgba(240,169,59,.14);
+  }
+  .light .note{background:rgba(240,169,59,.2)}
+  .note strong{font-weight:700}
+  @media(max-width:600px){.step{grid-template-columns:1fr}.step .no{font-size:26px}}
+
+  /* ── A/B 分堆 ── */
+  .piles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 4px}
+  .pile{padding:20px;border:2px solid currentColor}
+  .pile .tag{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.16em;margin-bottom:10px}
+  .pile .big{font-family:var(--serif);font-weight:900;font-size:19px;margin-bottom:10px;display:block}
+  .pile p{font-size:16px;line-height:1.8}
+  .pile .do{margin-top:12px;font-weight:700;font-size:17px}
+  .pile.a{border-color:var(--signal)}
+  .pile.a .tag,.pile.a .do{color:var(--signal)}
+  @media(max-width:640px){.piles{grid-template-columns:1fr}}
+
+  /* ── 三問／清單 ── */
+  ul.ask{list-style:none;margin-top:18px}
+  ul.ask li{
+    font-size:18px;padding:12px 0 12px 34px;position:relative;
+    border-bottom:1px solid rgba(238,242,244,.35);
+  }
+  .light ul.ask li{border-bottom-color:rgba(11,34,51,.25)}
+  ul.ask li::before{
+    content:"☐";position:absolute;left:0;top:12px;
+    font-family:var(--mono);font-weight:700;color:var(--signal);
+  }
+
+  .gauge{margin:24px 0 8px;width:100%;height:auto;display:block}
+
+  /* ── 規則卡 ── */
+  .rules{display:grid;gap:10px;margin:18px 0 4px}
+  .rule{
+    font-family:var(--mono);font-weight:400;font-size:15px;padding:14px 16px;
+    border-left:4px solid var(--signal);background:rgba(11,34,51,.1);
+  }
+
+  /* ── 檢查清單 ── */
+  .list{border-top:2px solid var(--ink)}
+  .list div{
+    display:grid;grid-template-columns:52px 1fr 30px;align-items:center;gap:12px;
+    padding:14px 4px;border-bottom:1px solid rgba(11,34,51,.25);
+  }
+  .list div span:first-child{font-family:var(--mono);font-weight:700;font-size:16px;color:var(--mid)}
+  .list div span:last-child{text-align:right;font-size:19px;color:var(--mid)}
+  .list div p{font-size:17px}
+
+  /* ── 結語 ── */
+  .kicker{font-family:var(--serif);font-weight:900;font-size:clamp(23px,3.4vw,30px);line-height:1.5;margin-bottom:20px;color:var(--signal)}
+  .mid p{font-size:18px;max-width:34em}
+  .mid p+p{margin-top:16px}
+
+  /* ── 頁尾 ── */
+  footer{background:var(--ink);color:var(--paper);padding:56px 6vw}
+  footer .card{max-width:780px;margin:0 auto}
+  .disc{
+    max-width:780px;margin:36px auto 0;font-size:14px;line-height:1.9;
+    color:var(--mid);border-top:1px solid var(--mid);padding-top:18px;
+  }
+
+  a:focus-visible,*:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+  @media(prefers-reduced-motion:no-preference){
+    .step,.phase{animation:rise .7s both;animation-timeline:view();animation-range:entry 0% cover 22%}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+
+<div class="ruler" aria-hidden="true">
+  <span>−40%</span>
+  <b>DEPTH ／ 水 位</b>
+  <span>0%</span>
+</div>
+
+<div class="wrap">
+
+<!-- HERO -->
+<section class="dark">
+  <div class="inner">
+    <div class="card topcard">
+      <div class="avatar">A</div>
+      <div>
+        <div class="name">Alex<b>｜</b>財務設計師</div>
+        <div class="l1">關注我，陪你一起設計理想人生</div>
+        <div class="l2">複雜的事讓我簡單說</div>
+      </div>
+    </div>
+
+    <div class="eyebrow">BEAR MARKET SOP ／ 10 STEPS</div>
+    <h1>熊市應對 SOP<br><em>10 步走出來</em></h1>
+    <p class="lede">多數人的錯誤，是跳過前面三步，直接做第七步。<br>
+    這份 SOP 的順序邏輯只有一句話：<strong>先止血 → 再盤點 → 才行動 → 最後留紀錄</strong>。</p>
+
+    <svg class="chart" viewBox="0 0 780 280" role="img" aria-label="熊市四階段深度示意圖">
+      <line x1="0" y1="44" x2="780" y2="44" stroke="#2C6079" stroke-width="2" stroke-dasharray="4 6"/>
+      <text x="0" y="32" fill="#EEF2F4" font-family="Roboto Mono" font-size="14">高點</text>
+      <path d="M0,44 L112,58 L172,124 L232,108 L304,182 L384,200 L444,176 L524,212 L604,174 L684,136 L780,100 L780,280 L0,280 Z"
+            fill="#F0A93B" opacity=".14"/>
+      <path d="M0,44 L112,58 L172,124 L232,108 L304,182 L384,200 L444,176 L524,212 L604,174 L684,136 L780,100"
+            fill="none" stroke="#F0A93B" stroke-width="3" stroke-linejoin="round"/>
+      <g font-family="Roboto Mono" font-size="14" fill="#EEF2F4">
+        <line x1="152" y1="64" x2="152" y2="252" stroke="#2C6079" stroke-width="2"/>
+        <text x="162" y="250">階段一 · 先別做傻事</text>
+        <line x1="336" y1="64" x2="336" y2="252" stroke="#2C6079" stroke-width="2"/>
+        <text x="346" y="250">階段二 · 盤點</text>
+        <line x1="496" y1="64" x2="496" y2="252" stroke="#2C6079" stroke-width="2"/>
+        <text x="506" y="250">階段三 · 行動</text>
+        <line x1="660" y1="64" x2="660" y2="252" stroke="#2C6079" stroke-width="2"/>
+        <text x="670" y="250">階段四 · 留紀錄</text>
+      </g>
+      <circle cx="524" cy="212" r="6" fill="#F0A93B"/>
+      <text x="536" y="207" font-family="Roboto Mono" font-size="14" fill="#F0A93B">你在這裡？</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 階段一 -->
+<section class="dark">
+  <div class="inner">
+    <div class="phase">
+      <h2>階段一 · 先別做傻事</h2>
+      <span class="when">跌 的 當 下</span>
+    </div>
+
+    <div class="step">
+      <div class="no">01</div>
+      <div>
+        <h3>啟動冷靜期</h3>
+        <p>明訂 <span class="k">48–72 小時內不做任何超過部位 5% 的動作</span>。</p>
+        <div class="note">恐慌時的決策品質是全年最低點。先把手綁起來，比什麼都值錢。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">02</div>
+      <div>
+        <h3>檢查槓桿與生存線</h3>
+        <p>融資、股票質押、選擇權部位，<span class="k">優先處理</span>。</p>
+        <div class="note">這是唯一「<strong>會讓你出局、等不到反彈</strong>」的東西。順序上，它比什麼都急。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">03</div>
+      <div>
+        <h3>切出生活現金流</h3>
+        <p>未來 <span class="k">12–24 個月</span>要用的錢——房貸、學費、生活費——如果還在市場裡，先移出來。</p>
+        <div class="note">這是能睡著覺的前提，跟投資報酬無關。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 階段二 -->
+<section class="mid">
+  <div class="inner">
+    <div class="phase">
+      <h2>階段二 · 盤點</h2>
+      <span class="when">第 一 週</span>
+    </div>
+
+    <div class="step">
+      <div class="no">04</div>
+      <div>
+        <h3>記錄真實情緒</h3>
+        <p>寫下來：今天睡得著嗎？有沒有一直看盤？手抖不抖？</p>
+        <div class="note">這是你這輩子最準的風險承受度測量工具。<br>問卷測不出來，只有熊市測得出來。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">05</div>
+      <div>
+        <h3>持股分堆 ＋ 逐檔三問</h3>
+        <div class="piles">
+          <div class="pile a">
+            <div class="tag">PILE A</div>
+            <span class="big">基本面真的壞了</span>
+            <p>獲利模型改變、產業結構位移。是公司變了，不是價格變了。</p>
+            <div class="do">→ 處理掉</div>
+          </div>
+          <div class="pile b">
+            <div class="tag">PILE B</div>
+            <span class="big">公司沒事，只是價格跌</span>
+            <p>沒有新的壞消息，只有新的低價。</p>
+            <div class="do">→ 抱住，甚至加碼</div>
+          </div>
+        </div>
+        <div class="note">兩堆的處理方式<strong>完全相反</strong>。混在一起想，就一定會錯。</div>
+        <ul class="ask">
+          <li>當初買它的理由，還成立嗎？</li>
+          <li>如果今天我手上是現金，還會買它嗎？</li>
+          <li>我講得出「什麼情況我認錯」嗎？</li>
+        </ul>
+        <div class="note">三題答不出來的，通常就是該處理掉的那一檔。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 階段三 -->
+<section class="light">
+  <div class="inner">
+    <div class="phase">
+      <h2>階段三 · 行動</h2>
+      <span class="when">第 二 週 後</span>
+    </div>
+
+    <div class="step">
+      <div class="no">06</div>
+      <div>
+        <h3>定出現金水位</h3>
+        <p>這裡的現金是<span class="k">彈藥</span>，不是第 03 步的生活費。兩者分開帳戶、分開記。</p>
+
+        <svg class="gauge" viewBox="0 0 780 140" role="img" aria-label="現金水位區間示意圖">
+          <rect x="0" y="44" width="780" height="30" fill="#2C6079" opacity=".25"/>
+          <rect x="78" y="44" width="156" height="30" fill="#F0A93B"/>
+          <line x1="78" y1="30" x2="78" y2="84" stroke="#0B2233" stroke-width="3"/>
+          <line x1="234" y1="30" x2="234" y2="84" stroke="#0B2233" stroke-width="3"/>
+          <g font-family="Roboto Mono" font-weight="700" font-size="14" fill="#0B2233">
+            <text x="0" y="104">0%</text>
+            <text x="60" y="24">10%</text>
+            <text x="216" y="24">20%</text>
+            <text x="732" y="104">100%</text>
+            <text x="98" y="65" font-size="15">目標區間</text>
+          </g>
+          <g font-family="Noto Sans TC" font-weight="500" font-size="16" fill="#0B2233">
+            <text x="0" y="132">↙ 低於下緣：補回現金</text>
+            <text x="280" y="132">↗ 高於上緣：依規則分批投入</text>
+          </g>
+        </svg>
+
+        <p>先寫下三個數字：<span class="k">目前現金 %</span>、<span class="k">目標區間</span>、以及<span class="k">碰到上下緣時各要做什麼</span>。</p>
+        <div class="note">重點是<strong>先訂區間、再看盤</strong>，不是看盤決定水位。<br>
+        後者一定會變成：愈跌愈想抱現金 → 反彈時整車看著它開走。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">07</div>
+      <div>
+        <h3>寫規則，不做預測</h3>
+        <p>預先訂好觸發條件，然後機械執行：</p>
+        <div class="rules">
+          <div class="rule">再跌 20% → 動用一批現金</div>
+          <div class="rule">每月月初 → 固定投入 X 元，不看價格</div>
+          <div class="rule">跌破再平衡門檻 → 再平衡一次</div>
+        </div>
+        <div class="note">不要試著抓底部——你抓不到，我也抓不到。<br>
+        現金的價值在於「<strong>有規則地花掉</strong>」，不是永遠留著。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">08</div>
+      <div>
+        <h3>順手做成本優化</h3>
+        <p>稅務上的損失收割 ／ 換掉高內扣費用的標的 ／ 同類資產換到更好的那一個。</p>
+        <div class="note">熊市是「免費升級持股品質」的少數窗口。同樣的錢，買到更好的東西。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">09</div>
+      <div>
+        <h3>依實測風險承受度重配</h3>
+        <p>拿 <span class="k">第 04 步的紀錄</span>回頭調整你的配置。</p>
+        <div class="note">如果你在 −30% 就崩潰，代表股票部位本來就太高、現金水位本來就太低。<br>
+        現在調整不是投降，是<strong>修正一個錯誤的假設</strong>。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 階段四 -->
+<section class="light">
+  <div class="inner">
+    <div class="phase">
+      <h2>階段四 · 留下資產</h2>
+      <span class="when">走 出 來 以 後</span>
+    </div>
+
+    <div class="step">
+      <div class="no">10</div>
+      <div>
+        <h3>寫熊市日誌並復盤</h3>
+        <ul class="ask">
+          <li>我做了什麼？</li>
+          <li>當時在想什麼、怕什麼？</li>
+          <li>事後看，對還是錯？</li>
+          <li>現金水位，有沒有守住自己訂的規則？</li>
+        </ul>
+        <div class="note">下一次熊市（一定會有），打開這份紀錄，你就贏過 90% 的人。<br>
+        十步裡面，<strong>唯一會複利的一步</strong>。</div>
+      </div>
+    </div>
+
+    <div class="phase" style="margin-top:64px">
+      <h2>快速檢查清單</h2>
+    </div>
+    <div class="list">
+      <div><span>01</span><p>啟動 48–72 小時冷靜期</p><span>☐</span></div>
+      <div><span>02</span><p>槓桿部位已檢查／處理</p><span>☐</span></div>
+      <div><span>03</span><p>12–24 個月生活費已移出市場</p><span>☐</span></div>
+      <div><span>04</span><p>情緒紀錄已寫下</p><span>☐</span></div>
+      <div><span>05</span><p>持股已分 A／B 堆，逐檔三問</p><span>☐</span></div>
+      <div><span>06</span><p>現金水位區間已寫成數字</p><span>☐</span></div>
+      <div><span>07</span><p>觸發規則已寫下</p><span>☐</span></div>
+      <div><span>08</span><p>費用／稅務／標的已優化</p><span>☐</span></div>
+      <div><span>09</span><p>依實測承受度完成重配</p><span>☐</span></div>
+      <div><span>10</span><p>熊市日誌已建立</p><span>☐</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 結語 -->
+<section class="mid">
+  <div class="inner">
+    <p class="kicker">第 09 步，才是整套 SOP 的核心產出。</p>
+    <p>前面八步都是為了讓你活著走到那裡，做出一個「下次跌，你不會再慌」的配置。</p>
+    <p><strong>為什麼現金水位卡在第 06 步？</strong><br>
+    太早訂（01–03 步），恐慌下你會訂出 90% 現金；<br>
+    太晚訂（等到 09 步），反彈都跑完了。<br>
+    它必須落在<strong>情緒盤點之後、動作之前</strong>。</p>
+  </div>
+</section>
+
+<!-- 頁尾 -->
+<footer>
+  <div class="card">
+    <div class="avatar">A</div>
+    <div>
+      <div class="name">Alex<b>｜</b>財務設計師</div>
+      <div class="l1">關注我，陪你一起設計理想人生</div>
+      <div class="l2">複雜的事讓我簡單說</div>
+    </div>
+  </div>
+  <p class="disc">本文為流程框架，非投資建議。實際配置比例仍需依個人財務狀況判斷。</p>
+</footer>
+
+</div>
+</body>
+</html>
